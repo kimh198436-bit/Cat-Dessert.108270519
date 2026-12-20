@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiu Chiu 貓咪甜點小舖｜期末專題首頁</title>
+<style>
+  :root { --sky-1: #1f122d; --sky-2: #3d1f4f; --sky-3: #12091c; --berry: #d94e67; --cream: #fff8f3; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; min-height: 100vh; color: #fff;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: radial-gradient(circle at 50% 35%, var(--sky-2) 0%, var(--sky-1) 55%, var(--sky-3) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .hero { text-align: center; max-width: 720px; margin-bottom: 28px; }
+  .cat-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 96px; height: 96px; border-radius: 50%; font-size: 48px; margin-bottom: 12px;
+    background: radial-gradient(circle at 30% 30%, #ffe6eb, #f48fb1 70%, #d94e67);
+    box-shadow: 0 0 32px rgba(244,143,177,0.65); border: 3px solid rgba(255,255,255,0.75);
+    cursor: pointer; user-select: none; transition: transform 0.2s;
+  }
+  .cat-badge:hover { transform: scale(1.08); }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  .hero p { margin: 0; color: #f9d5de; font-size: 15px; line-height: 1.6; }
+  .nav-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    width: 100%; max-width: 820px;
+  }
+  .nav-card {
+    text-decoration: none; color: #4a3525; background: var(--cream);
+    border: 3px solid #f48fb1; border-radius: 22px; padding: 22px 20px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28); transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .nav-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(244,143,177,0.35); }
+  .nav-ico { font-size: 40px; }
+  .nav-title { font-size: 21px; font-weight: 800; color: #b8374e; }
+  .nav-desc { font-size: 13.5px; color: #6d4f3d; line-height: 1.5; }
+  .nav-tag {
+    margin-top: 8px; align-self: flex-start; font-size: 12px; font-weight: 800;
+    background: #ffe6eb; color: #b8374e; padding: 4px 12px; border-radius: 999px;
+  }
+  .hud {
+    margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,204,213,0.4);
+    padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .hud-btn {
+    background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .hud-btn.active { background: #ff8fa3; border-color: #ff8fa3; color: #1a0b24; }
+  footer { margin-top: 22px; font-size: 12.5px; color: #cbd5e1; text-align: center; }
+  @media (max-width: 640px) { .nav-grid { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="cat-badge" onclick="petCat()" title="點我摸摸貓咪店長">😸</div>
+    <h1>Chiu Chiu 貓咪甜點小舖</h1>
+    <p>歡迎光臨期末專題總首頁！請點擊下方任一張貓耳卡片，前往 4 個獨立的主題遊戲分頁。</p>
+  </div>
+
+  <!-- 四個獨立分頁的超連結（符合期末專題規定） -->
+  <main class="nav-grid">
+    <a class="nav-card" href="https://kimh198436-bit.github.io/Baking-Game.108270519/">
+      <div class="nav-ico">🐈</div>
+      <div class="nav-title">1. 烘焙與貓咪小遊戲</div>
+      <div class="nav-desc">喵掌出餐舖、貓咪翻翻樂（4×4/6×6/8×8）、呼嚕試吃間、接接貓咪籃。</div>
+      <div class="nav-tag">Baking-Game.108270519 →</div>
+    </a>
+    <a class="nav-card" href="https://kimh198436-bit.github.io/Cat-Sudoku.108270519/">
+      <div class="nav-ico">🍰</div>
+      <div class="nav-title">2. 甜點數獨與猜密碼</div>
+      <div class="nav-desc">6×6 貓咪甜點圖示邏輯數獨，以及 8 次機會挑戰的 1A2B 貓咪猜密碼。</div>
+      <div class="nav-tag">Cat-Sudoku.108270519 →</div>
+    </a>
+    <a class="nav-card" href="https://kimh198436-bit.github.io/Cat-Tarot.108270519/">
+      <div class="nav-ico">🔮</div>
+      <div class="nav-title">3. 貓咪塔羅屋</div>
+      <div class="nav-desc">完整收錄 78 張大小阿爾克那牌組，支援隨機正位與逆位占卜解析。</div>
+      <div class="nav-tag">Cat-Tarot.108270519 →</div>
+    </a>
+    <a class="nav-card" href="https://kimh198436-bit.github.io/Cat-Quiz.108270519/">
+      <div class="nav-ico">🎓</div>
+      <div class="nav-title">4. 貓博士問答與記憶</div>
+      <div class="nav-desc">雪Q餅烘焙知識快問快答，以及結合燈光與喵嗚音高的喵音記憶力挑戰。</div>
+      <div class="nav-tag">Cat-Quiz.108270519 →</div>
+    </a>
+  </main>
+
+  <div class="hud">
+    <span>🐟 摸店長：<span id="petCnt">0</span> 次</span>
+    <button type="button" class="hud-btn active" id="sfxBtn" onclick="toggleSfx()">喵音效：開</button>
+    <button type="button" class="hud-btn" id="purrBtn" onclick="togglePurr()">呼嚕音：關</button>
+  </div>
+
+  <footer>© 2026 Chiu Chiu 貓咪甜點小舖｜學號：108270519</footer>
+
+<script>
+  let sfxOn = true, purrOn = false, purrCtx = null, pets = Number(localStorage.getItem("hubPets_v1") || 0);
+  document.getElementById("petCnt").textContent = pets;
+  function meow(high = false) {
+    if (!sfxOn) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = "sine"; f.type = "lowpass"; f.frequency.value = 1800;
+      const base = high ? 580 : 460;
+      o.frequency.setValueAtTime(base, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(base + 220, ctx.currentTime + 0.14);
+      o.frequency.exponentialRampToValueAtTime(base - 50, ctx.currentTime + 0.34);
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+      o.connect(f); f.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.38);
+    } catch (e) {}
+  }
+  function petCat() { pets++; localStorage.setItem("hubPets_v1", pets); document.getElementById("petCnt").textContent = pets; meow(true); }
+  function toggleSfx() { sfxOn = !sfxOn; const b = document.getElementById("sfxBtn"); b.textContent = sfxOn ? "喵音效：開" : "喵音效：關"; b.classList.toggle("active", sfxOn); if (sfxOn) meow(true); }
+  function togglePurr() {
+    const b = document.getElementById("purrBtn");
+    if (!purrOn) {
+      purrCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = purrCtx.createOscillator(), f = purrCtx.createBiquadFilter(), lfo = purrCtx.createOscillator(), lg = purrCtx.createGain(), mg = purrCtx.createGain();
+      o.type = "sine"; o.frequency.value = 52; f.type = "lowpass"; f.frequency.value = 140;
+      lfo.type = "sine"; lfo.frequency.value = 1.6; lg.gain.value = 0.04; mg.gain.value = 0.05;
+      lfo.connect(lg); lg.connect(mg.gain); o.connect(f); f.connect(mg); mg.connect(purrCtx.destination);
+      o.start(); lfo.start(); purrOn = true; b.textContent = "呼嚕音：開"; b.classList.add("active");
+    } else {
+      if (purrCtx) purrCtx.close(); purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active");
+    }
+  }
+</script>
+</body>
+</html>
