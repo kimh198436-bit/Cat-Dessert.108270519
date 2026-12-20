@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chiu Chiu 貓咪甜點小舖｜期末專題星際首頁</title>
+<title>Chiu Chiu 貓咪甜點小舖</title>
 <style>
   :root {
     --sky-1: #1f122d; --sky-2: #3d1f4f; --sky-3: #12091c;
-    --berry: #d94e67; --cream: #fff8f3;
+    --berry: #d94e67; --berry-dark: #b8374e; --cream: #fff8f3;
+    --text-dark: #4a3525; --mint: #10b981;
   }
   body.theme-morning { --sky-1: #5a385c; --sky-2: #e89cb1; --sky-3: #362045; }
   body.theme-noon { --sky-1: #2b4c6f; --sky-2: #60a5fa; --sky-3: #152840; }
@@ -36,49 +37,50 @@
   .hud-btn.active { background: #ff8fa3; border-color: #ff8fa3; color: #1a0b24; }
 
   .galaxy-hub { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 76px 12px 64px; }
-  .solar-stage { position: relative; width: 680px; height: 430px; max-width: 100%; display: flex; justify-content: center; align-items: center; }
-  .orbit-ring { position: absolute; border: 1.5px dashed rgba(255,204,213,0.32); border-radius: 50%; pointer-events: none; }
-  .ring-1 { width: 320px; height: 210px; } .ring-2 { width: 560px; height: 350px; }
+  .solar-stage { position: relative; width: 760px; height: 480px; max-width: 100%; display: flex; justify-content: center; align-items: center; }
+  .orbit-ring { position: absolute; border: 1.5px dashed rgba(255,204,213,0.28); border-radius: 50%; pointer-events: none; }
+  .ring-1 { width: 280px; height: 180px; } .ring-2 { width: 470px; height: 300px; } .ring-3 { width: 690px; height: 430px; }
 
   .sun-cat {
-    position: relative; z-index: 15; width: 118px; height: 118px; border-radius: 50%;
+    position: relative; z-index: 15; width: 112px; height: 112px; border-radius: 50%;
     background: radial-gradient(circle at 32% 30%, #ffe6eb, #f48fb1 68%, #d94e67);
-    box-shadow: 0 0 42px rgba(244,143,177,0.75); border: 3px solid rgba(255,255,255,0.7);
+    box-shadow: 0 0 40px rgba(244,143,177,0.72); border: 3px solid rgba(255,255,255,0.65);
     display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; user-select: none;
   }
   .sun-cat::before, .sun-cat::after { content: ""; position: absolute; top: -11px; border-left: 13px solid transparent; border-right: 13px solid transparent; border-bottom: 22px solid #ffccd5; }
-  .sun-cat::before { left: 14px; transform: rotate(-20deg); } .sun-cat::after { right: 14px; transform: rotate(20deg); }
-  .sun-cat .icon { font-size: 46px; line-height: 1; } .sun-cat .tag { font-size: 11.5px; font-weight: 800; color: #5c192b; margin-top: 2px; }
+  .sun-cat::before { left: 12px; transform: rotate(-20deg); } .sun-cat::after { right: 12px; transform: rotate(20deg); }
+  .sun-cat .icon { font-size: 44px; line-height: 1; } .sun-cat .tag { font-size: 11px; font-weight: 800; color: #5c192b; }
 
-  /* 每顆星球本身就是標準 <a> 超連結 */
-  .planet-node {
-    position: absolute; z-index: 20; cursor: pointer; display: flex; flex-direction: column; align-items: center;
-    transform: translate(-50%,-50%); transition: transform 0.2s; user-select: none; text-decoration: none;
-  }
+  .planet-node { position: absolute; z-index: 20; cursor: pointer; display: flex; flex-direction: column; align-items: center; transform: translate(-50%,-50%); transition: transform 0.2s; user-select: none; text-decoration: none; }
   .planet-node:hover { transform: translate(-50%,-50%) scale(1.16); z-index: 30; }
-  .p-orb { width: 76px; height: 76px; border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; font-size: 32px; box-shadow: inset -8px -8px 16px rgba(0,0,0,0.28), 0 0 22px rgba(255,204,213,0.45); border: 2px solid rgba(255,255,255,0.5); }
-  .p-orb::before, .p-orb::after { content: ""; position: absolute; top: -8px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 14px solid #ffccd5; pointer-events: none; }
-  .p-orb::before { left: 8px; transform: rotate(-22deg); } .p-orb::after { right: 8px; transform: rotate(22deg); }
-  .p-label { margin-top: 6px; background: rgba(255,248,243,0.96); color: #4a3525; padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; border: 1.5px solid #f48fb1; }
+  .p-orb { width: 66px; height: 66px; border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; font-size: 28px; box-shadow: inset -8px -8px 16px rgba(0,0,0,0.3), 0 0 18px rgba(255,204,213,0.38); border: 2px solid rgba(255,255,255,0.4); }
+  .p-orb::before, .p-orb::after { content: ""; position: absolute; top: -7px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 13px solid #ffccd5; pointer-events: none; }
+  .p-orb::before { left: 7px; transform: rotate(-22deg); } .p-orb::after { right: 7px; transform: rotate(22deg); }
+  .p-label { margin-top: 5px; background: rgba(255,248,243,0.96); color: #4a3525; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; border: 1px solid #f48fb1; }
 
+  .magic-box { position: fixed; top: 82px; left: 24px; z-index: 40; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .mb-ring { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg,#f59e0b,#d97706); border: 3px solid #fef3c7; display: flex; justify-content: center; align-items: center; font-size: 28px; }
   .hud-bottom { position: fixed; bottom: 12px; left: 14px; right: 14px; z-index: 100; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; pointer-events: none; }
 
-  .mobile-grid { display: none; width: 100%; max-width: 480px; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
-  .m-card { text-decoration: none; color: #fff; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,204,213,0.45); border-radius: 18px; padding: 16px 10px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
-  .m-card .ico { font-size: 34px; } .m-card .nm { font-size: 14px; font-weight: 800; }
+  .mobile-grid { display: none; width: 100%; max-width: 520px; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .m-card { background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,204,213,0.45); border-radius: 16px; padding: 12px 6px; text-align: center; cursor: pointer; text-decoration: none; color: #fff; }
+  .m-card .ico { font-size: 30px; display: block; } .m-card .nm { font-size: 12.5px; font-weight: 700; }
 
   .preview-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(20,10,28,0.68); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 18px; }
   .preview-backdrop.show { display: flex; }
-  .preview-card { width: 100%; max-width: 440px; position: relative; background: var(--cream); border: 3px solid #f48fb1; border-radius: 26px; padding: 28px 24px 22px; color: #4a3525; }
-  .pv-cat-ears { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 30px; background: var(--cream); padding: 0 12px; border-radius: 999px; border: 2px solid #f48fb1; }
+  .preview-card { width: 100%; max-width: 440px; position: relative; background: #fff8f3; border: 3px solid #f48fb1; border-radius: 26px; padding: 28px 24px 22px; color: #4a3525; }
+  .pv-cat-ears { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 30px; background: #fff8f3; padding: 0 12px; border-radius: 999px; border: 2px solid #f48fb1; }
   .pv-orbit-badge { display: inline-block; background: #ffe6eb; border: 1px solid #f48fb1; color: #b8374e; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
   .pv-box { background: #fff; border: 2px dashed #f3c4cf; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; }
   .pv-actions { display: flex; gap: 12px; }
   .pv-btn-back { flex: 0.9; background: #f3e8e2; color: #4a3525; border: 1.5px solid #dec8bc; border-radius: 14px; padding: 11px; font-weight: 800; cursor: pointer; }
-  .pv-btn-go { flex: 1.6; text-align: center; text-decoration: none; background: linear-gradient(90deg,#d94e67,#f472b6); color: #fff; border-radius: 14px; padding: 11px; font-size: 15px; font-weight: 800; }
+  .pv-btn-go { flex: 1.6; display: flex; justify-content: center; align-items: center; text-decoration: none; background: linear-gradient(90deg,#d94e67,#f472b6); color: #fff; border: none; border-radius: 14px; padding: 11px; font-size: 15px; font-weight: 800; cursor: pointer; }
 
-  @media (max-width: 720px) {
-    .solar-stage { display: none; }
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #4a3525; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 780px) {
+    .solar-stage, .magic-box { display: none; }
     .mobile-grid { display: grid; }
   }
 </style>
@@ -86,28 +88,31 @@
 <body class="theme-purr">
 <div class="stars"></div>
 
-<div class="hud-top">
-  <div class="hud-pill">🐱 Chiu Chiu 貓咪甜點小舖｜點選貓耳星球前往 4 個獨立分頁</div>
+<div class="hud-top" id="hudTop">
+  <div class="hud-pill">🐱 Chiu Chiu 貓咪甜點小舖｜點選貓耳圓球開玩</div>
   <div class="hud-pill">
     <button type="button" class="hud-btn active" onclick="setTheme('purr', this)">晚安呼嚕</button>
     <button type="button" class="hud-btn" onclick="setTheme('morning', this)">草莓晨光</button>
     <button type="button" class="hud-btn" onclick="setTheme('noon', this)">奶油午茶</button>
     <button type="button" class="hud-btn active" id="orbitToggle" onclick="toggleOrbit()">漫步：開</button>
     <button type="button" class="hud-btn" id="purrBtn" onclick="togglePurr()">呼嚕音：關</button>
+    <button type="button" class="hud-btn" id="bgmBtn" onclick="toggleBgm()">貓鈴樂：關</button>
     <button type="button" class="hud-btn active" id="sfxBtn" onclick="toggleSfx()">喵音效：開</button>
   </div>
 </div>
 
-<div class="galaxy-hub">
+<div class="magic-box" id="magicBox" onclick="randomPortal()"><div class="mb-ring">📦</div><span style="font-size:11.5px; margin-top:4px; color:#fef3c7; font-weight:800;">紙箱隨機跳跳</span></div>
+
+<div id="galaxyHub" class="galaxy-hub">
   <div class="solar-stage" id="solarStage">
-    <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div>
+    <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div><div class="orbit-ring ring-3"></div>
     <div class="sun-cat" onclick="petSunCat()"><div class="icon">😸</div><div class="tag">貓咪店長</div></div>
   </div>
   <div class="mobile-grid" id="mobileGrid"></div>
 </div>
 
-<div class="hud-bottom">
-  <div class="hud-pill" id="catTip">喵嗚～摸摸中間的貓咪店長，或點選周圍 4 顆星球逛逛吧！</div>
+<div class="hud-bottom" id="hudBottom">
+  <div class="hud-pill" id="catTip">喵嗚～摸摸中間的貓咪店長領小魚乾積分，或點周圍小舖逛逛吧！</div>
   <div class="hud-pill">🐟 小魚乾積分：<span id="hubScore">0</span>｜🐾 摸店長：<span id="petCount">0</span> 次</div>
 </div>
 
@@ -117,7 +122,7 @@
     <div class="pv-orbit-badge" id="pvOrbit"></div>
     <h3 id="pvTitle" style="margin:0 0 8px; font-size:24px;"></h3>
     <p id="pvDesc" style="margin:0 0 14px; font-size:14px; color:#6d4f3d;"></p>
-    <div class="pv-box"><div style="font-size:13.5px; font-weight:800; color:#d94e67; margin-bottom:6px;">🐾 這顆星球有什麼好玩的</div><ul id="pvHighlights" style="margin:0; padding-left:18px; font-size:13px;"></ul></div>
+    <div class="pv-box"><div style="font-size:13.5px; font-weight:800; color:#d94e67; margin-bottom:6px;">🐾 這間小舖有什麼好玩的</div><ul id="pvHighlights" style="margin:0; padding-left:18px; font-size:13px;"></ul></div>
     <div class="pv-actions">
       <button type="button" class="pv-btn-back" onclick="closePreview()">🔙 回去逛逛</button>
       <a class="pv-btn-go" id="pvGoLink" href="#">推門進去玩 🐾</a>
@@ -125,97 +130,142 @@
   </div>
 </div>
 
+<div id="toast" class="toast"></div>
+
 <script>
-  let sfxOn = true, orbitOn = true, orbitPaused = false, purrOn = false, purrCtx = null;
+  const KEY = "chiuChiuCatShop_v5";
+  let sfxOn = true, orbitOn = true, orbitPaused = false, purrOn = false, bgmOn = false, purrCtx = null, bgmTimer = null;
   let app = { score: 0, pets: 0 };
-  try { const s = JSON.parse(localStorage.getItem("chiuChiuGalaxyHub_v1")); if (s) app = { ...app, ...s }; } catch (e) {}
-  function saveApp() { localStorage.setItem("chiuChiuGalaxyHub_v1", JSON.stringify(app)); document.getElementById("hubScore").textContent = app.score; document.getElementById("petCount").textContent = app.pets; }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) app = { ...app, ...s }; } catch (e) {}
+  function saveApp() { localStorage.setItem(KEY, JSON.stringify(app)); document.getElementById("hubScore").textContent = app.score; document.getElementById("petCount").textContent = app.pets; }
+  function addPts(n) { app.score += n; saveApp(); }
+  function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2000); }
 
   function meow(high = false) {
     if (!sfxOn) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = "sine"; f.type = "lowpass"; f.frequency.value = 1800;
-      const base = high ? 580 : 460;
-      o.frequency.setValueAtTime(base, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(base + 220, ctx.currentTime + 0.14);
-      o.frequency.exponentialRampToValueAtTime(base - 50, ctx.currentTime + 0.34);
-      g.gain.setValueAtTime(0.001, ctx.currentTime);
-      g.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
-      o.connect(f); f.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime + 0.38);
-    } catch (e) {}
+    const realMeow = new Audio("meow.mp3");
+    realMeow.volume = 0.55;
+    realMeow.play().catch(() => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = "sine";
+        f.type = "lowpass";
+        f.frequency.value = 1800;
+        const base = high ? 580 : 460;
+        o.frequency.setValueAtTime(base, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(base + 220, ctx.currentTime + 0.14);
+        o.frequency.exponentialRampToValueAtTime(base - 50, ctx.currentTime + 0.34);
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+        o.connect(f); f.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.38);
+      } catch (e) {}
+    });
   }
-  function toggleSfx() { sfxOn = !sfxOn; const b = document.getElementById("sfxBtn"); b.textContent = sfxOn ? "喵音效：開" : "喵音效：關"; b.classList.toggle("active", sfxOn); if (sfxOn) meow(true); }
+
+  function toggleSfx() {
+    sfxOn = !sfxOn;
+    const btn = document.getElementById("sfxBtn");
+    btn.textContent = sfxOn ? "喵音效：開" : "喵音效：關";
+    btn.classList.toggle("active", sfxOn);
+    if (sfxOn) meow(true);
+  }
+
   function togglePurr() {
     const b = document.getElementById("purrBtn");
     if (!purrOn) {
       purrCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = purrCtx.createOscillator(), f = purrCtx.createBiquadFilter(), lfo = purrCtx.createOscillator(), lg = purrCtx.createGain(), mg = purrCtx.createGain();
-      o.type = "sine"; o.frequency.value = 52; f.type = "lowpass"; f.frequency.value = 140;
-      lfo.type = "sine"; lfo.frequency.value = 1.6; lg.gain.value = 0.04; mg.gain.value = 0.05;
-      lfo.connect(lg); lg.connect(mg.gain); o.connect(f); f.connect(mg); mg.connect(purrCtx.destination);
-      o.start(); lfo.start(); purrOn = true; b.textContent = "呼嚕音：開"; b.classList.add("active");
+      const o = purrCtx.createOscillator(), filter = purrCtx.createBiquadFilter(), lfo = purrCtx.createOscillator(), lg = purrCtx.createGain(), mg = purrCtx.createGain();
+      o.type = "sine"; o.frequency.value = 52;
+      filter.type = "lowpass"; filter.frequency.value = 140;
+      lfo.type = "sine"; lfo.frequency.value = 1.6;
+      lg.gain.value = 0.04; mg.gain.value = 0.05;
+      lfo.connect(lg); lg.connect(mg.gain);
+      o.connect(filter); filter.connect(mg); mg.connect(purrCtx.destination);
+      o.start(); lfo.start();
+      purrOn = true; b.textContent = "呼嚕音：開"; b.classList.add("active");
     } else {
-      if (purrCtx) purrCtx.close(); purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active");
+      if (purrCtx) purrCtx.close();
+      purrOn = false; b.textContent = "呼嚕音：關"; b.classList.remove("active");
     }
   }
-  function setTheme(name, el) {
-    document.body.className = `theme-${name}`;
-    el.parentElement.querySelectorAll(".hud-btn").forEach(b => { if(["晚安呼嚕","草莓晨光","奶油午茶"].includes(b.textContent)) b.classList.remove("active"); });
-    el.classList.add("active");
+
+  function toggleBgm() {
+    const b = document.getElementById("bgmBtn");
+    if (!bgmOn) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(); const ns = [523.25,659.25,783.99,659.25,587.33,739.99,880]; let i = 0;
+      bgmTimer = setInterval(() => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = ns[i++%ns.length]; g.gain.setValueAtTime(0.03, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.9); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.9); }, 950);
+      bgmOn = true; b.textContent = "貓鈴樂：開"; b.classList.add("active");
+    } else { clearInterval(bgmTimer); bgmOn = false; b.textContent = "貓鈴樂：關"; b.classList.remove("active"); }
   }
+  function setTheme(name, el) { document.body.className = `theme-${name}`; el.parentElement.querySelectorAll(".hud-btn").forEach(b => { if(["晚安呼嚕","草莓晨光","奶油午茶"].includes(b.textContent)) b.classList.remove("active"); }); el.classList.add("active"); }
   function toggleOrbit() { orbitOn = !orbitOn; document.getElementById("orbitToggle").textContent = orbitOn ? "漫步：開" : "漫步：停"; document.getElementById("orbitToggle").classList.toggle("active", orbitOn); }
-  function petSunCat() { meow(true); app.pets++; app.score += 5; saveApp(); document.getElementById("catTip").textContent = "喵嗚！+5 小魚乾積分～"; }
+
+  const URL_BAKING = "https://kimh198436-bit.github.io/Baking-Game.108270519/";
+  const URL_SUDOKU = "https://kimh198436-bit.github.io/Cat-Sudoku.108270519/";
+  const URL_TAROT  = "https://kimh198436-bit.github.io/Cat-Tarot.108270519/";
+  const URL_QUIZ   = "https://kimh198436-bit.github.io/Cat-Quiz.108270519/";
 
   const PLANETS = [
-    { name: "烘焙與貓咪小遊戲", icon: "🐈", bg: "#e11d48", orbit: "🧶 內圈星球・Baking-Game.108270519", url: "https://kimh198436-bit.github.io/Baking-Game.108270519/", rx: 160, ry: 105, spd: 0.005, ang: 0.3, desc: "集結四大熱門手作烘焙與貓咪互動遊戲。", highlights: ["喵掌出餐舖（6 選 4 限時接單）", "貓咪翻翻樂（4×4 / 6×6 / 8×8）", "呼嚕試吃間＋接接貓咪籃"] },
-    { name: "甜點數獨與猜密碼", icon: "🍰", bg: "#db2777", orbit: "🧶 內圈星球・Cat-Sudoku.108270519", url: "https://kimh198436-bit.github.io/Cat-Sudoku.108270519/", rx: 160, ry: 105, spd: 0.005, ang: Math.PI + 0.3, desc: "動動腦！甜點圖示邏輯數獨與 1A2B 猜密碼。", highlights: ["6×6 甜點大數獨（每行/列/2×3不重複）", "1A2B 貓咪猜密碼（8 次推理機會）", "完整保留猜測紀錄"] },
-    { name: "貓咪塔羅屋", icon: "🔮", bg: "#4f46e5", orbit: "🍓 外圈星球・Cat-Tarot.108270519", url: "https://kimh198436-bit.github.io/Cat-Tarot.108270519/", rx: 280, ry: 175, spd: 0.0032, ang: 1.9, desc: "完整收錄 78 張大小阿爾克那塔羅牌組。", highlights: ["過去／現在／未來三張牌陣", "隨機支援正位與逆位解析", "點擊翻牌沉浸式占卜"] },
-    { name: "貓博士問答與記憶", icon: "🎓", bg: "#0d9488", orbit: "🍓 外圈星球・Cat-Quiz.108270519", url: "https://kimh198436-bit.github.io/Cat-Quiz.108270519/", rx: 280, ry: 175, spd: 0.0032, ang: 5.0, desc: "雪Q餅烘焙知識快問快答與聲音記憶挑戰。", highlights: ["貓博士烘焙知識 5 題隨機測驗", "喵音記憶力閃爍序列挑戰", "結合柔和音效提示"] }
+    { id:1, url:URL_BAKING, orbit:"🧶 喵喵小棧・內圈區", name:"喵掌出餐舖", icon:"🐈", bg:"#e11d48", rx:140, ry:90, spd:0.006, ang:0, desc:"限時 60 秒內完成最多份手作雪Q餅！", highlights:["6 選 4 隨機打亂原料位置","多款貓咪客人輪流點單","連續答對累積 Combo 加分"] },
+    { id:2, url:URL_BAKING, orbit:"🧶 喵喵小棧・內圈區", name:"貓咪翻翻樂", icon:"🐾", bg:"#059669", rx:140, ry:90, spd:0.006, ang:Math.PI, desc:"三種難度的貓咪烘焙配對翻牌挑戰。", highlights:["支援 4×4 / 6×6 / 8×8","即時計算步數與配對進度","內建防連點保護"] },
+    { id:3, url:URL_BAKING, orbit:"🍪 奶油中庭・中圈區", name:"呼嚕試吃間", icon:"😻", bg:"#d97706", rx:235, ry:150, spd:0.004, ang:0.5, desc:"無提示自由調整雪Q餅配方比例。", highlights:["自由拉動四項原料克數","貓咪試吃員給出即時評語","挑戰隱藏版五星黃金比例"] },
+    { id:4, url:URL_BAKING, orbit:"🍪 奶油中庭・中圈區", name:"接接貓咪籃", icon:"🧺", bg:"#0284c7", rx:235, ry:150, spd:0.004, ang:2.6, desc:"移動貓耳籃接住掉落食材並閃避焦塊。", highlights:["滑鼠與觸控按鈕皆可操控","稀有貓掌福袋 5 秒雙倍加分","節奏輕快隨時紓壓"] },
+    { id:5, url:URL_QUIZ,   orbit:"🍪 奶油中庭・中圈區", name:"貓博士問答", icon:"🎓", bg:"#7c3aed", rx:235, ry:150, spd:0.004, ang:4.7, desc:"雪Q餅製作秘訣與保存常識快問快答。", highlights:["內建烘焙知識題庫","每次隨機抽出 5 題","答對即獲喵嗚音效與積分"] },
+    { id:6, url:URL_SUDOKU, orbit:"🍓 甜點閣樓・外圈區", name:"甜點6×6數獨", icon:"🍰", bg:"#db2777", rx:345, ry:215, spd:0.0028, ang:0.9, desc:"升級版 6×6 貓咪甜點圖示邏輯數獨！", highlights:["每行、每列與 2×3 宮格不重複","六種可愛甜點與貓咪圖示","多組進階盤面隨選挑戰"] },
+    { id:7, url:URL_QUIZ,   orbit:"🍓 甜點閣樓・外圈區", name:"喵音記憶力", icon:"🔔", bg:"#0d9488", rx:345, ry:215, spd:0.0028, ang:2.5, desc:"進階版閃爍序列短期記憶極限挑戰。", highlights:["每過一關序列自動加長","結合燈光與喵嗚音高提示","挑戰你的最高通關數"] },
+    { id:8, url:URL_TAROT,  orbit:"🍓 甜點閣樓・外圈區", name:"貓咪塔羅屋", icon:"🔮", bg:"#4f46e5", rx:345, ry:215, spd:0.0028, ang:4.1, desc:"收錄完整 78 張大小阿爾克那塔羅牌。", highlights:["22 大阿爾克那＋56 小阿爾克那","支援隨機正位與逆位解析","推薦今日幸運雪Q餅口味"] },
+    { id:9, url:URL_SUDOKU, orbit:"🍓 甜點閣樓・外圈區", name:"貓咪猜密碼", icon:"🔐", bg:"#ea580c", rx:345, ry:215, spd:0.0028, ang:5.5, desc:"高難度 1A2B 邏輯推理！破解貓咪烤箱的四碼甜點密碼。", highlights:["8 次機會破解 4 個不重複圖案","精準提示 A（位置圖案對）與 B（圖案對）","完整保留每一次猜測推理紀錄"] }
   ];
 
   const stage = document.getElementById("solarStage"), mGrid = document.getElementById("mobileGrid");
   const pEls = PLANETS.map(p => {
     const el = document.createElement("a");
-    el.className = "planet-node"; el.href = p.url;
+    el.className = "planet-node";
+    el.href = p.url;
     el.innerHTML = `<div class="p-orb" style="background:radial-gradient(circle at 30% 30%, #fff4, ${p.bg});">${p.icon}</div><div class="p-label">${p.name}</div>`;
     el.onmouseenter = () => orbitPaused = true;
     el.onmouseleave = () => orbitPaused = false;
-    el.onclick = (e) => { e.preventDefault(); showPreview(p); };
+    el.onclick = (e) => { e.preventDefault(); showPreview(p.id); };
     stage.appendChild(el);
 
     const mc = document.createElement("a");
-    mc.className = "m-card"; mc.href = p.url;
+    mc.className = "m-card";
+    mc.href = p.url;
     mc.innerHTML = `<span class="ico">${p.icon}</span><span class="nm">${p.name}</span>`;
+    mc.onclick = (e) => { e.preventDefault(); showPreview(p.id); };
     mGrid.appendChild(mc);
     return el;
   });
 
   function animateOrbits() {
-    const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
-    PLANETS.forEach((p, i) => {
-      if (orbitOn && !orbitPaused) p.ang += p.spd;
-      pEls[i].style.left = `${cx + Math.cos(p.ang) * p.rx}px`;
-      pEls[i].style.top = `${cy + Math.sin(p.ang) * p.ry}px`;
+    const cx = stage.clientWidth/2, cy = stage.clientHeight/2;
+    PLANETS.forEach((p,i) => {
+      if(orbitOn && !orbitPaused) p.ang += p.spd;
+      pEls[i].style.left = `${cx+Math.cos(p.ang)*p.rx}px`;
+      pEls[i].style.top = `${cy+Math.sin(p.ang)*p.ry}px`;
     });
     requestAnimationFrame(animateOrbits);
   }
   animateOrbits();
 
-  function showPreview(p) {
-    meow();
+  function showPreview(id) {
+    const p = PLANETS.find(x => x.id === id); if (!p) return; meow();
     document.getElementById("pvOrbit").textContent = p.orbit;
     document.getElementById("pvTitle").textContent = `${p.icon} ${p.name}`;
     document.getElementById("pvDesc").textContent = p.desc;
-    document.getElementById("pvHighlights").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+    document.getElementById("pvHighlights").innerHTML = p.highlights.map(h=>`<li>${h}</li>`).join("");
     document.getElementById("pvGoLink").href = p.url;
     document.getElementById("previewModal").classList.add("show");
   }
   function closePreview() { document.getElementById("previewModal").classList.remove("show"); }
+  function petSunCat() { meow(true); app.pets++; addPts(5); document.getElementById("catTip").textContent = "喵嗚！+5 小魚乾積分～"; }
+  function randomPortal() { meow(true); showPreview(PLANETS[Math.floor(Math.random()*PLANETS.length)].id); }
+
   saveApp();
 </script>
+<!-- 程式碼完整結尾標記 -->
 </body>
 </html>
